@@ -1,0 +1,10 @@
+# .claudeフォルダの編集のためのプロキシとして利用されるだけであり、.claudeを正としてGIT管理する
+.claude_sync
+
+.claude/settings.local.json
+
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd

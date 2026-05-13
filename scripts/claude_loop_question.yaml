@@ -1,0 +1,24 @@
+# NOTE: --workflow question で起動する opt-in 調査専用 workflow。
+#       --workflow auto には自動混入しない（validation.py / claude_loop.py の auto 経路で選ばれない）。
+#       The `command` / `defaults` sections must stay in sync with claude_loop.yaml,
+#       claude_loop_quick.yaml, claude_loop_research.yaml,
+#       claude_loop_issue_plan.yaml, and claude_loop_scout.yaml.
+#       Allowed `defaults`/`steps[]` override keys (string-typed):
+#         model, effort, system_prompt, append_system_prompt
+
+command:
+  executable: claude
+  prompt_flag: -p
+  args:
+    - --dangerously-skip-permissions
+    - --disallowedTools "AskUserQuestion"
+
+defaults:
+  model: sonnet
+  effort: medium
+
+steps:
+  - name: question_research
+    prompt: /question_research
+    model: opus
+    effort: high
