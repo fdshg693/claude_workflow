@@ -255,6 +255,8 @@ python -m unittest scripts.tests.test_workflow.TestOverrideInheritanceMatrix
 
 テストは `scripts/tests/` 配下に対象モジュール別に分割されている（`test_<module>.py` の命名規則）。
 
+`test_flow_manifest.py` だけは `scripts/` のモジュールではなく、リポジトリ直下の配布マニフェスト `flow-manifest.toml` を検査する（記載パスの実在、配置先の衝突、`scripts/` と `.claude/` 配下に未分類のファイルが無いこと）。`scripts/tests/` は適用先へ配布されないため、テストはこのリポジトリ（core）で実行する。
+
 ## 関連ドキュメント
 
 - [`USAGE.md`](USAGE.md) — CLI オプション一覧・YAML 仕様詳細・ログフォーマット詳細・拡張ガイド

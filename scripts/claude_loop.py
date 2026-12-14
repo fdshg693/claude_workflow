@@ -16,33 +16,33 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, TypedDict
 
-from claude_workflow.scripts.claude_loop_lib.workflow import (
+from claude_loop_lib.workflow import (
     load_workflow, get_steps, resolve_defaults,
     resolve_command_config,
     resolve_workflow_value,
     ISSUE_PLAN_YAML_FILENAME,
     WORKFLOW_YAML_FILES,
 )
-from claude_workflow.scripts.claude_loop_lib.frontmatter import parse_frontmatter
-from claude_workflow.scripts.claude_loop_lib.feedbacks import load_feedbacks, consume_feedbacks
-from claude_workflow.scripts.claude_loop_lib.commands import (
+from claude_loop_lib.frontmatter import parse_frontmatter
+from claude_loop_lib.feedbacks import load_feedbacks, consume_feedbacks
+from claude_loop_lib.commands import (
     build_command, iter_steps_for_loop_limit, iter_steps_for_step_limit,
 )
-from claude_workflow.scripts.claude_loop_lib.logging_utils import (
+from claude_loop_lib.logging_utils import (
     TeeWriter, create_log_path, print_step_header, format_duration,
     format_step_cost_line, format_run_cost_footer,
 )
-from claude_workflow.scripts.claude_loop_lib import costs
-from claude_workflow.scripts.claude_loop_lib.git_utils import (
+from claude_loop_lib import costs
+from claude_loop_lib.git_utils import (
     get_head_commit, check_uncommitted_changes, auto_commit_changes,
 )
-from claude_workflow.scripts.claude_loop_lib.notify import (
+from claude_loop_lib.notify import (
     notify_completion,
     RunSummary,
     RESULT_SUCCESS, RESULT_FAILED, RESULT_INTERRUPTED,
 )
-from claude_workflow.scripts.claude_loop_lib.validation import validate_startup
-from claude_workflow.scripts.claude_loop_lib import deferred_commands
+from claude_loop_lib.validation import validate_startup
+from claude_loop_lib import deferred_commands
 
 
 YAML_DIR = Path(__file__).resolve().parent

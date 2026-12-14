@@ -5,7 +5,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-from claude_workflow.scripts.claude_loop_lib.frontmatter import parse_frontmatter
+from claude_loop_lib.frontmatter import parse_frontmatter
 
 
 def parse_feedback_frontmatter(content: str) -> tuple[list[str] | None, str]:

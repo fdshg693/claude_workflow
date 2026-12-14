@@ -6,7 +6,7 @@ from typing import Any
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.commands import build_command
+from claude_loop_lib.commands import build_command
 
 
 class TestBuildCommandWithLogFilePath(unittest.TestCase):

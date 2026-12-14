@@ -12,7 +12,7 @@ from __future__ import annotations
 import subprocess
 from xml.sax.saxutils import escape as _xml_escape
 
-from claude_workflow.scripts.claude_loop_lib.logging_utils import format_duration, write_stderr
+from claude_loop_lib.logging_utils import format_duration, write_stderr
 
 
 RESULT_SUCCESS = "success"

@@ -11,14 +11,14 @@ from unittest.mock import patch
 
 from . import _bootstrap  # noqa: F401  — must precede question_worklist import
 
-import claude_workflow.scripts.question_worklist as question_worklist
+import question_worklist as question_worklist
 
 
 class TestQuestionWorklist(unittest.TestCase):
     """Tests for scripts/question_worklist.py."""
 
     def setUp(self) -> None:
-        import claude_workflow.scripts.question_worklist as question_worklist  # noqa: F401
+        import question_worklist as question_worklist  # noqa: F401
         self.question_worklist = sys.modules["question_worklist"]
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp_root = Path(self._tmp.name)
@@ -52,14 +52,14 @@ class TestQuestionWorklist(unittest.TestCase):
 
     def test_default_status_is_ready_only(self) -> None:
         """Question worklist default does not include `review` (differs from ISSUES)."""
-        from claude_workflow.scripts.question_worklist import parse_args
+        from question_worklist import parse_args
         args = parse_args(["--category", "util"])
-        from claude_workflow.scripts.question_worklist import _parse_status_list
+        from question_worklist import _parse_status_list
         assert _parse_status_list(args.status) == ["ready"]
 
     def test_review_status_value_rejected(self) -> None:
         """`review` is not a valid Question status — CLI must reject it."""
-        from claude_workflow.scripts.question_worklist import _parse_status_list
+        from question_worklist import _parse_status_list
         with self.assertRaises(SystemExit):
             _parse_status_list("ready,review")
 

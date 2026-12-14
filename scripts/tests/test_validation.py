@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop import DEFAULT_WORKING_DIRECTORY, YAML_DIR
-from claude_workflow.scripts.claude_loop_lib.validation import (
+from claude_loop import DEFAULT_WORKING_DIRECTORY, YAML_DIR
+from claude_loop_lib.validation import (
     KNOWN_EFFORTS,
     KNOWN_MODELS,
     Violation,
@@ -387,31 +387,31 @@ class TestValidateStartupExistingYamls(unittest.TestCase):
     """Regression guard: all repo YAMLs must pass validation."""
 
     def test_full_yaml_passes(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import FULL_YAML_FILENAME
+        from claude_loop_lib.workflow import FULL_YAML_FILENAME
         args = _make_args(workflow="full")
         path = YAML_DIR / FULL_YAML_FILENAME
         validate_startup(path, args, YAML_DIR, DEFAULT_WORKING_DIRECTORY)
 
     def test_quick_yaml_passes(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import QUICK_YAML_FILENAME
+        from claude_loop_lib.workflow import QUICK_YAML_FILENAME
         args = _make_args(workflow="quick")
         path = YAML_DIR / QUICK_YAML_FILENAME
         validate_startup(path, args, YAML_DIR, DEFAULT_WORKING_DIRECTORY)
 
     def test_issue_plan_yaml_passes(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import ISSUE_PLAN_YAML_FILENAME
+        from claude_loop_lib.workflow import ISSUE_PLAN_YAML_FILENAME
         args = _make_args(workflow="full")
         path = YAML_DIR / ISSUE_PLAN_YAML_FILENAME
         validate_startup(path, args, YAML_DIR, DEFAULT_WORKING_DIRECTORY)
 
     def test_scout_yaml_passes(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import SCOUT_YAML_FILENAME
+        from claude_loop_lib.workflow import SCOUT_YAML_FILENAME
         args = _make_args(workflow="scout")
         path = YAML_DIR / SCOUT_YAML_FILENAME
         validate_startup(path, args, YAML_DIR, DEFAULT_WORKING_DIRECTORY)
 
     def test_question_yaml_passes(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import QUESTION_YAML_FILENAME
+        from claude_loop_lib.workflow import QUESTION_YAML_FILENAME
         args = _make_args(workflow="question")
         path = YAML_DIR / QUESTION_YAML_FILENAME
         validate_startup(path, args, YAML_DIR, DEFAULT_WORKING_DIRECTORY)

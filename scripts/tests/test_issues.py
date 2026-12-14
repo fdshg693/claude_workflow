@@ -18,7 +18,7 @@ class TestExtractStatusAssigned(unittest.TestCase):
         return path
 
     def test_no_frontmatter_returns_raw_human(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.issues import extract_status_assigned
+        from claude_loop_lib.issues import extract_status_assigned
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(tmp, "x.md", "# title\n\nbody\n")
@@ -29,7 +29,7 @@ class TestExtractStatusAssigned(unittest.TestCase):
         assert "# title" in body
 
     def test_frontmatter_returns_fm_dict_and_body(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.issues import extract_status_assigned
+        from claude_loop_lib.issues import extract_status_assigned
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(
@@ -44,7 +44,7 @@ class TestExtractStatusAssigned(unittest.TestCase):
         assert "summary line" in body
 
     def test_invalid_combo_emits_warning(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib import issues as issues_mod
+        from claude_loop_lib import issues as issues_mod
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(

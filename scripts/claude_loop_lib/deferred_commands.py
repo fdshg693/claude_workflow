@@ -30,7 +30,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, TypedDict
 
-from claude_workflow.scripts.claude_loop_lib.frontmatter import parse_frontmatter
+from claude_loop_lib.frontmatter import parse_frontmatter
 
 
 HEAD_EXCERPT_LINES = 20

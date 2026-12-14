@@ -1,0 +1,50 @@
+# 配布マニフェスト: core から適用先プロジェクトへ配るファイルの一覧。
+# 読むのは親リポジトリ（flow）の適用ツール。このリポジトリ内では scripts/tests/test_flow_manifest.py が整合を検査する。
+#
+# パスの書き方（グロブは使わない）:
+#   - "/" で終わるパス … そのディレクトリ配下の git 追跡ファイルすべて
+#   - それ以外        … そのファイル1つ
+# src は core 内のパス、dest は適用先プロジェクト内のパス。src と dest は種類（ファイル／ディレクトリ）を揃える。
+# ここに載るファイルは適用先で「core 管理」になり、更新のたびに上書きされる。
+
+schema = 1
+
+[[files]]
+src = "scripts/"
+dest = "scripts/"
+
+[[files]]
+src = ".claude/skills/"
+dest = ".claude/skills/"
+
+[[files]]
+src = ".claude/agents/"
+dest = ".claude/agents/"
+
+[[files]]
+src = ".claude/rules/"
+dest = ".claude/rules/"
+
+[[files]]
+src = ".claude/scripts/"
+dest = ".claude/scripts/"
+
+[[files]]
+src = "ISSUES/README.md"
+dest = "ISSUES/README.md"
+
+# 適用先プロジェクト自身の requirements.txt を上書きしないよう scripts/ の下へ置く
+[[files]]
+src = "requirements.txt"
+dest = "scripts/requirements.txt"
+
+# 配布しないパス。[[files]] のディレクトリ指定よりこちらが優先される。
+# scripts/ と .claude/ 配下の追跡ファイルは、[[files]] か exclude のどちらかに必ず属させる（テストが検査する）。
+[exclude]
+paths = [
+    "scripts/tests/",                 # 適用先のテスト探索に core のテストを混ぜない
+    ".claude/CLAUDE.md",              # 以下3つは templates が初期値を持つ
+    ".claude/CURRENT_CATEGORY",
+    ".claude/settings.json.example",
+    ".claude/claude_docs/",           # core 自身の開発用
+]

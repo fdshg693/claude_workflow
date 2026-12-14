@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ISSUES_DIR = REPO_ROOT / "ISSUES"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from claude_workflow.scripts.claude_loop_lib.issues import extract_status_assigned  # noqa: E402
+from claude_loop_lib.issues import extract_status_assigned  # noqa: E402
 
 CATEGORIES = ["util", "app", "infra", "cicd"]
 PRIORITIES = ["high", "medium", "low"]

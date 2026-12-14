@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import _bootstrap  # noqa: F401 — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib import costs
+from claude_loop_lib import costs
 
 
 SAMPLE_RESULT_SUCCESS = json.dumps({

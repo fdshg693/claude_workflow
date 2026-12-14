@@ -8,7 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from claude_workflow.scripts.claude_loop_lib.costs import RunCostSummary, StepCost
+from claude_loop_lib.costs import RunCostSummary, StepCost
 
 
 def create_log_path(log_dir: Path, workflow_path: Path) -> Path:

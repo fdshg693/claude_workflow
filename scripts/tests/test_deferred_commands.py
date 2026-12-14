@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import _bootstrap  # noqa: F401
 
-from claude_workflow.scripts.claude_loop_lib import deferred_commands
+from claude_loop_lib import deferred_commands
 
 
 def _write_request(

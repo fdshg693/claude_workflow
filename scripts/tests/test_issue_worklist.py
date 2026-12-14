@@ -10,14 +10,14 @@ from unittest.mock import patch
 
 from . import _bootstrap  # noqa: F401  — must precede issue_worklist import
 
-import claude_workflow.scripts.issue_worklist as issue_worklist
+import issue_worklist as issue_worklist
 
 
 class TestIssueWorklist(unittest.TestCase):
     """Tests for scripts/issue_worklist.py."""
 
     def setUp(self) -> None:
-        import claude_workflow.scripts.issue_worklist as issue_worklist  # noqa: F401
+        import issue_worklist as issue_worklist  # noqa: F401
         self.issue_worklist = sys.modules["issue_worklist"]
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp_root = Path(self._tmp.name)

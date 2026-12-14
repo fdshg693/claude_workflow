@@ -7,13 +7,13 @@ from unittest.mock import patch, MagicMock
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.logging_utils import (
+from claude_loop_lib.logging_utils import (
     create_log_path,
     format_duration,
     format_run_cost_footer,
     format_step_cost_line,
 )
-from claude_workflow.scripts.claude_loop_lib import costs
+from claude_loop_lib import costs
 
 
 class TestCreateLogPath(unittest.TestCase):

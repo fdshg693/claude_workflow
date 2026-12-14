@@ -10,14 +10,14 @@ from unittest.mock import patch, MagicMock
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop imports
 
-import claude_workflow.scripts.claude_loop as claude_loop
-from claude_workflow.scripts.claude_loop import (
+import claude_loop as claude_loop
+from claude_loop import (
     parse_args,
     validate_auto_args, _find_latest_rough_plan, _read_workflow_kind,
     _compute_remaining_budget, _version_key,
     RunStats,
 )
-from claude_workflow.scripts.claude_loop_lib.notify import (
+from claude_loop_lib.notify import (
     RESULT_SUCCESS, RESULT_FAILED, RESULT_INTERRUPTED,
 )
 

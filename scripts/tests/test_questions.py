@@ -19,7 +19,7 @@ class TestQuestionsExtractStatusAssigned(unittest.TestCase):
         return path
 
     def test_valid_ready_ai_returns_fm_and_body(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.questions import extract_status_assigned
+        from claude_loop_lib.questions import extract_status_assigned
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(
@@ -34,7 +34,7 @@ class TestQuestionsExtractStatusAssigned(unittest.TestCase):
 
     def test_review_status_emits_warning(self) -> None:
         """Question queue does not allow `review` (differs from ISSUES)."""
-        from claude_workflow.scripts.claude_loop_lib import questions as questions_mod
+        from claude_loop_lib import questions as questions_mod
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(
@@ -48,7 +48,7 @@ class TestQuestionsExtractStatusAssigned(unittest.TestCase):
         assert "unknown status 'review'" in err
 
     def test_no_frontmatter_falls_back_to_raw_human(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.questions import extract_status_assigned
+        from claude_loop_lib.questions import extract_status_assigned
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(tmp, "q.md", "# plain title\n\nbody\n")
@@ -59,7 +59,7 @@ class TestQuestionsExtractStatusAssigned(unittest.TestCase):
         assert "plain title" in body
 
     def test_invalid_combo_emits_warning(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib import questions as questions_mod
+        from claude_loop_lib import questions as questions_mod
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             path = self._write(
@@ -73,7 +73,7 @@ class TestQuestionsExtractStatusAssigned(unittest.TestCase):
         assert "invalid combo" in err
 
     def test_read_error_falls_back(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.questions import extract_status_assigned
+        from claude_loop_lib.questions import extract_status_assigned
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             missing = tmp / "does-not-exist.md"

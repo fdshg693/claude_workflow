@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.feedbacks import (
+from claude_loop_lib.feedbacks import (
     parse_feedback_frontmatter, load_feedbacks, consume_feedbacks,
 )
 

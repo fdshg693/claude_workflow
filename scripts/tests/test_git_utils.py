@@ -8,7 +8,7 @@ from unittest.mock import patch, MagicMock
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.git_utils import (
+from claude_loop_lib.git_utils import (
     get_head_commit, check_uncommitted_changes, auto_commit_changes,
 )
 

@@ -5,7 +5,7 @@ import unittest
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.frontmatter import parse_frontmatter
+from claude_loop_lib.frontmatter import parse_frontmatter
 
 
 class TestParseFrontmatter(unittest.TestCase):

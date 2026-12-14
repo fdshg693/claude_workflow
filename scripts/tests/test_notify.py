@@ -7,7 +7,7 @@ from unittest.mock import patch, MagicMock
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.notify import (
+from claude_loop_lib.notify import (
     notify_completion,
     _notify_beep,
     _notify_toast,

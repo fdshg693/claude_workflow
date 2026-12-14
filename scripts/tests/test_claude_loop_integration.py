@@ -9,10 +9,10 @@ from unittest.mock import patch, MagicMock
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop imports
 
-import claude_workflow.scripts.claude_loop as claude_loop
-from claude_workflow.scripts.claude_loop import _run_steps
-from claude_workflow.scripts.claude_loop_lib.commands import build_command
-from claude_workflow.scripts.claude_loop_lib.workflow import (
+import claude_loop as claude_loop
+from claude_loop import _run_steps
+from claude_loop_lib.commands import build_command
+from claude_loop_lib.workflow import (
     load_workflow, get_steps, resolve_defaults,
 )
 

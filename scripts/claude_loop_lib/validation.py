@@ -16,7 +16,7 @@ from typing import Any
 
 import yaml
 
-from claude_workflow.scripts.claude_loop_lib.workflow import (
+from claude_loop_lib.workflow import (
     ALLOWED_DEFAULTS_KEYS,
     ALLOWED_STEP_KEYS,
     AUTO_TARGET_YAMLS,

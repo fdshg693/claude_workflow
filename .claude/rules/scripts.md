@@ -35,6 +35,12 @@ paths:
 - `print()` を直接使わず、`claude_loop_lib/logging_utils.py` の `TeeWriter` / `print_step_header` / `format_duration` を使う
 - ログファイル名は `{YYYYMMDD_HHMMSS}_{workflow_stem}.log` 規約（`create_log_path` が生成）を維持する。新規ログ出力先を増やす場合も同規約に従う
 
+## 6. 配布マニフェストと版（`flow-manifest.toml` があるリポジトリ = core でのみ適用）
+
+- 適用先へ配るファイルはリポジトリ直下の `flow-manifest.toml` が正。`scripts/` / `.claude/` 配下のファイルを追加・改名・削除したら、同じコミットで `flow-manifest.toml` の `[[files]]` か `[exclude]` を更新する（`scripts/tests/test_flow_manifest.py` が未分類のファイルを検出する）
+- `scripts/` 配下の import は `scripts/` を起点に書く（`from claude_loop_lib.workflow import ...`）。リポジトリのフォルダ名を含む絶対 import（`claude_workflow.scripts...`）は適用先で動かないので使わない
+- 新しい版を出すときは `docs/util/ver{X.Y}` の最新と git タグ `v{X.Y}` を一致させる。テストが通っていないコミットにタグを打たない
+
 ---
 
 **参照先**: 上記各項目の「なぜそうするか」「どこまで詳細か」は `scripts/README.md`（全体構成・validation 仕様）および `scripts/USAGE.md`（CLI オプション・ワークフロー継承ルール・拡張手順）を一次資料とする。rule 本文と食い違いがあった場合は docs 側が優先。

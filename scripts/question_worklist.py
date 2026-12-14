@@ -36,7 +36,7 @@ QUESTIONS_DIR = REPO_ROOT / "QUESTIONS"
 CURRENT_CATEGORY_FILE = REPO_ROOT / ".claude" / "CURRENT_CATEGORY"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from claude_workflow.scripts.claude_loop_lib.questions import (  # noqa: E402
+from claude_loop_lib.questions import (  # noqa: E402
     VALID_ASSIGNED,
     VALID_STATUS,
     extract_status_assigned,

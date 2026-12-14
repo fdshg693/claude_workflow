@@ -7,8 +7,8 @@ from typing import Any
 
 from . import _bootstrap  # noqa: F401  — must precede claude_loop_lib imports
 
-from claude_workflow.scripts.claude_loop_lib.commands import build_command
-from claude_workflow.scripts.claude_loop_lib.workflow import (
+from claude_loop_lib.commands import build_command
+from claude_loop_lib.workflow import (
     load_workflow, get_steps, resolve_defaults,
     resolve_command_config,
     resolve_workflow_value,
@@ -163,7 +163,7 @@ class TestResolveWorkflowValue(unittest.TestCase):
         assert result == self.yaml_dir / QUESTION_YAML_FILENAME
 
     def test_resolve_research_returns_research_yaml_path(self) -> None:
-        from claude_workflow.scripts.claude_loop_lib.workflow import RESEARCH_YAML_FILENAME
+        from claude_loop_lib.workflow import RESEARCH_YAML_FILENAME
         result = resolve_workflow_value("research", self.yaml_dir)
         assert result == self.yaml_dir / RESEARCH_YAML_FILENAME
 

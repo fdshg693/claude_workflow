@@ -5,7 +5,7 @@
 | パターン | 用途 | カテゴリ追加 | MASTER_PLAN 作成 |
 |---|---|---|---|
 | **A. このリポジトリをそのまま回す** | ワークフロー自身をワークフローで改善する（再帰的開発を体験する） | 不要（既存 `util` を使う） | 不要（既存 `docs/util/MASTER_PLAN.md` を使う） |
-| **B. 自分のプロジェクトに適用する** | 既存／新規プロジェクトの開発駆動に使う | **必要**（`app` / `myapp` 等を新設） | **必要**（`docs/<cat>/MASTER_PLAN.md` をゼロから書く） |
+| **B. 自分のプロジェクトに適用する** | 既存／新規プロジェクトの開発駆動に使う | **必要**（`templates` の既定は `app`） | **必要**（`templates` の雛形を書き換える） |
 
 全体像は [README.md](README.md) を、CLI / YAML の詳細仕様は [scripts/README.md](scripts/README.md) と [scripts/USAGE.md](scripts/USAGE.md) を参照してください。
 
@@ -17,8 +17,8 @@
 - **git**: 自動コミット / セッション再開のために必要
 
 ```bash
-git clone <this-repo> claude_workflow
-cd claude_workflow
+git clone <this-repo> core    # フォルダ名は任意（スクリプトはフォルダ名に依存しない）
+cd core
 python -m pip install -r requirements.txt   # PyYAML のみ
 cp .claude/settings.json.example .claude/settings.json
 ```
@@ -29,7 +29,7 @@ cp .claude/settings.json.example .claude/settings.json
 
 ## パターン A: このリポジトリをそのまま回す
 
-このリポジトリは「ワークフロー自身を `util` カテゴリの開発対象として扱う」前提で組まれています。`docs/util/` には `MASTER_PLAN.md` と `ver15.0` 〜 `ver16.8` の履歴がすでに積まれており、`ISSUES/util/` には今後の課題がキューイング済み。
+このリポジトリは「ワークフロー自身を `util` カテゴリの開発対象として扱う」前提で組まれています。`docs/util/` には `MASTER_PLAN.md` と `ver15.0` 〜 `ver16.9` の履歴がすでに積まれており、`ISSUES/util/` には今後の課題がキューイング済み。
 
 ### A-1. カテゴリが `util` になっていることを確認
 
@@ -65,80 +65,33 @@ python scripts/claude_loop.py --workflow quick
 
 ## パターン B: 自分のプロジェクトに適用する
 
-このリポジトリの `.claude/` / `scripts/` / `ISSUES/` / `QUESTIONS/` を **テンプレートとして** 取り込み、新しいカテゴリで自分のプロジェクトを駆動します。
+このリポジトリ単体では適用しません。親リポジトリ `flow`（このリポジトリを `core/`、スターターを `templates/` としてサブモジュールに持つ）の適用ツールを使います。手順は `flow` の `README.md` を参照してください。手動でファイルをコピーする旧手順は廃止しました。
 
-### B-1. ファイル群を対象プロジェクトに配置
+### 何が配られるか
 
-新規プロジェクトでも既存プロジェクトでも、以下を持ち込みます:
+適用先へ配るファイルは [flow-manifest.toml](flow-manifest.toml) に列挙してあります。ファイルの所有者は 3 種類です。
 
-```
-.claude/                  # SKILL 群・settings・rules・CURRENT_CATEGORY
-scripts/                  # claude_loop.py 一式
-ISSUES/                   # キュー（README.md は必読）
-QUESTIONS/                # 調査キュー（任意。使わないなら空でも可）
-requirements.txt          # PyYAML 依存
-```
+| 所有者 | 対象 | 更新時の扱い |
+|---|---|---|
+| core 管理 | `flow-manifest.toml` に載るファイル（`scripts/`、`.claude/skills/`・`agents/`・`rules/`・`scripts/`、`ISSUES/README.md`、`scripts/requirements.txt`） | core を更新するたびに上書きされる。適用先で直接書き換えない |
+| templates の初期値 | `.claude/CLAUDE.md`、`.claude/CURRENT_CATEGORY`、`.claude/settings.json.example`、`docs/<cat>/MASTER_PLAN.md`、最初の ISSUE など | 初回だけ配置され、以後はプロジェクトのもの |
+| プロジェクト所有 | 上記以外すべて | ツールは触らない |
 
-`pyproject.toml` は対象プロジェクト側の流儀に合わせてください。
+- `requirements.txt` は適用先では `scripts/requirements.txt` に置かれます（適用先自身の `requirements.txt` を上書きしないため）。依存の導入は `python -m pip install -r scripts/requirements.txt`
+- `scripts/tests/` は配られません。テストはこのリポジトリで実行します
 
-### B-2. カテゴリを新設する
+### 適用後に書き換えるもの
 
-`app` / `infra` / `cicd` / `util` のうちプロジェクトの性格に近いものを採用するか、新しい名前を決めます（例: `myapp`）。
+カテゴリ名・`MASTER_PLAN`・最初の ISSUE の書き方は `templates` の `README.md` を参照してください。カテゴリ名は `.claude/CURRENT_CATEGORY` の 1 行で全 SKILL のパス解決が切り替わります（[.claude/skills/meta_judge/WORKFLOW.md](.claude/skills/meta_judge/WORKFLOW.md) §0）。`docs/<cat>/` が無いと起動前 validation で落ちます。
 
-```bash
-# 1. CURRENT_CATEGORY を更新
-echo myapp > .claude/CURRENT_CATEGORY
-
-# 2. 対応するディレクトリを作る（無いと起動前 validation で落ちる）
-mkdir -p docs/myapp
-mkdir -p ISSUES/myapp/{high,medium,low}
-mkdir -p QUESTIONS/myapp/{high,medium,low}    # question workflow を使うなら
-```
-
-カテゴリ名は SKILL 内で `$(cat .claude/CURRENT_CATEGORY)` として全 SKILL が参照しているため、**この 1 行を書き換えるだけで全 SKILL のパス解決が新カテゴリに切り替わります**（README の「Claude Code テクニック」節と [.claude/skills/meta_judge/WORKFLOW.md](.claude/skills/meta_judge/WORKFLOW.md) §0 を参照）。
-
-### B-3. MASTER_PLAN を作る
-
-`docs/<cat>/MASTER_PLAN.md` は **そのカテゴリで何を作っていくかのロードマップ**で、`/issue_plan` SKILL がワークフロー判定の入力として参照します。雛形は既存の [docs/util/MASTER_PLAN.md](docs/util/MASTER_PLAN.md) を見てください。最小構成は次の通り:
-
-```markdown
-# myapp MASTER_PLAN
-
-このカテゴリで実現したいゴール・フェーズ分けの記録。
-
-- `./MASTER_PLAN/PHASE1.0.md` — （未着手）プロジェクトのスケルトン構築
-- `./MASTER_PLAN/PHASE2.0.md` — （未着手）コア機能の実装
-- `./MASTER_PLAN/PHASE3.0.md` — （未着手）...
-```
-
-PHASE ファイル本体（`docs/<cat>/MASTER_PLAN/PHASE1.0.md` 等）は **ゴール / 完了条件 / スコープ外** を箇条書きで書きます。これも `docs/util/MASTER_PLAN/PHASE*.md` のどれかを真似るのが速い。
-
-> MASTER_PLAN を書かずに ISSUE だけで回すこともできますが、ワークフローが「全体方針との整合性チェック」を働かせる材料を失うため、最低限の骨組みでも書いておくことを強く推奨します。
-
-### B-4. 最初の ISSUE を 1 件置く
-
-```markdown
----
-status: ready
-assigned: ai
-priority: medium
-reviewed_at: "2026-05-14"
----
-# プロジェクトのスケルトンを作る
-
-`pyproject.toml` と最低限の src レイアウト・README を整える。
-```
-
-frontmatter の意味と取りうる組み合わせは [ISSUES/README.md](ISSUES/README.md) を参照。
-
-### B-5. dry-run → 本実行
+### dry-run → 本実行
 
 ```bash
 python scripts/claude_loop.py --dry-run
 python scripts/claude_loop.py --workflow quick
 ```
 
-成果物は `docs/myapp/ver{X.Y}/` に積まれます。
+成果物は `docs/<cat>/ver{X.Y}/` に積まれます。
 
 ---
 
@@ -175,7 +128,7 @@ python scripts/issue_worklist.py
 ## 詰まったとき
 
 - **起動前 validation で落ちる** — エラーメッセージにファイル名と該当キーが出る。YAML / SKILL.md の不整合か `.claude/CURRENT_CATEGORY` / `docs/<cat>/` 周りが多い
-- **`docs/<category>/ directory does not exist` で落ちる** — パターン B のとき `mkdir -p docs/<cat>` 忘れ
+- **`docs/<category>/ directory does not exist` で落ちる** — パターン B で `.claude/CURRENT_CATEGORY` と `docs/<cat>/` の名前が揃っていない
 - **同じエラーがステップを跨いで再発** — `continue: true` のステップでセッション汚染。`--start N` で問題ステップから単独再実行
 - **手動再開したい** — ログ末尾の `Last session (full): {uuid}` を控えて `claude -r <uuid>`
 - **`.claude/` が編集できない** — CLI `-p` モードの仕様。`python scripts/claude_sync.py export` → `.claude_sync/` で編集 → `python scripts/claude_sync.py import`
