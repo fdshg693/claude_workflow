@@ -169,7 +169,7 @@ review フェーズと全体分布をサマリ出力する:
 
 `/split_plan` と `/quick_plan` で重複が生じるため、共通 SKILL として切り出す:
 
-`.claude/SKILLS/issue_review/SKILL.md`:
+`.claude/skills/issue_review/SKILL.md`:
 - 入力: カテゴリ名
 - 処理: 上記 1-1〜1-4 を実行
 - 出力: review 処理結果と、状態 × 担当の集計結果
@@ -205,18 +205,18 @@ review フェーズと全体分布をサマリ出力する:
 
 ### 5. ドキュメント整備
 
-- `.claude/SKILLS/split_plan/SKILL.md`: 冒頭 ISSUE レビューフェーズと `assigned` の解釈を追記
-- `.claude/SKILLS/quick_plan/SKILL.md`: 同上
-- `.claude/SKILLS/issue_review/SKILL.md`: 新規作成
+- `.claude/skills/split_plan/SKILL.md`: 冒頭 ISSUE レビューフェーズと `assigned` の解釈を追記
+- `.claude/skills/quick_plan/SKILL.md`: 同上
+- `.claude/skills/issue_review/SKILL.md`: 新規作成
 - プロジェクト直下 `ISSUES/README.md`: フロントマター仕様・状態遷移・`assigned` の説明を新規作成
 
 ## ファイル変更一覧
 
 | ファイル | 操作 | 内容 |
 |---|---|---|
-| `.claude/SKILLS/issue_review/SKILL.md` | 新規作成 | ISSUE レビュー共通 SKILL |
-| `.claude/SKILLS/split_plan/SKILL.md` | 変更 | 冒頭で `/issue_review` 呼び出し・`ready / assigned: ai` 絞り込み |
-| `.claude/SKILLS/quick_plan/SKILL.md` | 変更 | 同上 |
+| `.claude/skills/issue_review/SKILL.md` | 新規作成 | ISSUE レビュー共通 SKILL |
+| `.claude/skills/split_plan/SKILL.md` | 変更 | 冒頭で `/issue_review` 呼び出し・`ready / assigned: ai` 絞り込み |
+| `.claude/skills/quick_plan/SKILL.md` | 変更 | 同上 |
 | `ISSUES/README.md` | 新規作成 | フロントマター仕様書（`status` + `assigned`） |
 | `scripts/issue_status.py` | 新規作成 | 状態 × 担当の分布確認スクリプト |
 | `docs/util/ver6.0/MIGRATION.md` | 新規作成 | 既存 ISSUE の手動移行ガイド |

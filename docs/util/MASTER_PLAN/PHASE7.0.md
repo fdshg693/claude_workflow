@@ -168,9 +168,9 @@ PHASE7.0 では、ワークフロー実行系の「何をどこで設定し、�
 | `scripts/claude_loop_lib/commands.py` | 変更予定 | CLI 引数整理、廃止オプションのエラー化 |
 | `scripts/claude_loop_lib/feedbacks.py` | 変更予定 | 1 ループ限定 FEEDBACK 読込と `FEEDBACKS/done` 退避 |
 | `scripts/README.md` | 変更予定 | YAML 仕様、validation、FEEDBACKS ルール、REQUESTS 廃止の説明 |
-| `.claude/SKILLS/issue_plan/SKILL.md` | 変更予定 | retrospective からの FEEDBACK handoff の受け取り指示 |
-| `.claude/SKILLS/retrospective/SKILL.md` | 変更予定 | 次ループ FEEDBACK 書出し、prompt / model 評価の指示 |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | 変更予定 | FEEDBACKS / ISSUES / workflow YAML の新運用ルール反映 |
+| `.claude/skills/issue_plan/SKILL.md` | 変更予定 | retrospective からの FEEDBACK handoff の受け取り指示 |
+| `.claude/skills/retrospective/SKILL.md` | 変更予定 | 次ループ FEEDBACK 書出し、prompt / model 評価の指示 |
+| `.claude/skills/meta_judge/WORKFLOW.md` | 変更予定 | FEEDBACKS / ISSUES / workflow YAML の新運用ルール反映 |
 | `.claude/rules/scripts.md` | 新規作成予定 | scripts 系の stable conventions を定義する rule file |
 | `CLAUDE.md` | 変更予定 | REQUESTS ではなく ISSUES を参照する運用へ説明更新 |
 | `ISSUES/README.md` | 変更予定 | REQUESTS 統合後の起票・分類手順を明文化 |

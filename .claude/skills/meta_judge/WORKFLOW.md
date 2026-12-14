@@ -21,7 +21,7 @@
 
 ## 1. 実装ワークフロー
 
-`.claude\SKILLS` 配下のSKILLを使って順番に実装している
+`.claude\skills` 配下のSKILLを使って順番に実装している
 現在までに出来ているバージョンを見て、出来を評価して（たくさんのバージョンがある場合は、最新のバージョンを中心に見ればよい。昔のバージョンは現在と異なるフローで実装されている可能性があるため）
 
 1. `/issue_plan` — 現状把握 + ISSUE レビュー + ISSUE/MASTER_PLAN 選定 + ROUGH_PLAN.md と PLAN_HANDOFF.md 作成 + workflow 判定

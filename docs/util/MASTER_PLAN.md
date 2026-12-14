@@ -1,9 +1,9 @@
 # util MASTER_PLAN
 
-**ワークフロー概要: `.claude\SKILLS\meta_judge\WORKFLOW.md`**
+**ワークフロー概要: `.claude\skills\meta_judge\WORKFLOW.md`**
 **ワークフロー自動化スクリプト: `scripts\README.md`参照**
 
-`scripts`配下のPythonスクリプトおよび、それによって駆動される`.claude\SKILLS\meta_judge\WORKFLOW.md`のワークフローの履歴・計画を記録するドキュメントです。
+`scripts`配下のPythonスクリプトおよび、それによって駆動される`.claude\skills\meta_judge\WORKFLOW.md`のワークフローの履歴・計画を記録するドキュメントです。
 
 - `./MASTER_PLAN/PHASE1.0.md` — **実装済み**（SKILL チェーン 5 ステップ・Python 自動化スクリプト・カテゴリ分離・サブエージェント連携）
 - `./MASTER_PLAN/PHASE2.0.md` — **実装済み**（ver2.0 でログ永続化・ログパス共有・CLI オプションを実装。ver2.1 で完了通知・自動実行モード設定ファイル化を実装。ver2.2 で未コミット変更検出・`--auto-commit-before` フラグを実装し全項目完了）

@@ -15,7 +15,7 @@ Claude Code の SKILL 機能を活用し、バージョン管理された開発�
 
 ### 1. SKILL チェーン（5 ステップ）
 
-`.claude/SKILLS/` 配下に定義された 5 つの SKILL を順番に実行する:
+`.claude/skills/` 配下に定義された 5 つの SKILL を順番に実行する:
 
 ```
 /split_plan → /imple_plan → /wrap_up → /write_current → /retrospective
@@ -104,7 +104,7 @@ Claude Code の SKILL 機能を活用し、バージョン管理された開発�
 
 **出力**:
 - `RETROSPECTIVE.md` — 振り返り結果・次バージョン種別の推奨
-- `.claude/SKILLS/` の直接編集 — SKILL 改善の即時適用
+- `.claude/skills/` の直接編集 — SKILL 改善の即時適用
 - git コミット
 
 **特徴**:
@@ -165,7 +165,7 @@ bash .claude/scripts/get_latest_version.sh next-major  # 次のメジャー番�
 
 ### 6. メタ評価
 
-`.claude/SKILLS/meta_judge/SKILL.md` — ワークフロー全体の有効性を評価:
+`.claude/skills/meta_judge/SKILL.md` — ワークフロー全体の有効性を評価:
 
 - Claude Code の機能（SKILL, Instructions, MCP, Hooks, Subagents）の活用度を評価
 - `WORKFLOW.md` を参照してフロー全体を把握した上で改善を提案
@@ -241,13 +241,13 @@ REQUESTS/
 
 | ファイル | 役割 |
 |---|---|
-| `.claude/SKILLS/split_plan/SKILL.md` | ステップ 1: 計画策定 |
-| `.claude/SKILLS/imple_plan/SKILL.md` | ステップ 2: 実装 |
-| `.claude/SKILLS/wrap_up/SKILL.md` | ステップ 3: 残課題対応 |
-| `.claude/SKILLS/write_current/SKILL.md` | ステップ 4: ドキュメント更新 |
-| `.claude/SKILLS/retrospective/SKILL.md` | ステップ 5: 振り返り |
-| `.claude/SKILLS/meta_judge/SKILL.md` | メタ評価（手動実行） |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | ワークフロー概要（meta_judge 参照用） |
+| `.claude/skills/split_plan/SKILL.md` | ステップ 1: 計画策定 |
+| `.claude/skills/imple_plan/SKILL.md` | ステップ 2: 実装 |
+| `.claude/skills/wrap_up/SKILL.md` | ステップ 3: 残課題対応 |
+| `.claude/skills/write_current/SKILL.md` | ステップ 4: ドキュメント更新 |
+| `.claude/skills/retrospective/SKILL.md` | ステップ 5: 振り返り |
+| `.claude/skills/meta_judge/SKILL.md` | メタ評価（手動実行） |
+| `.claude/skills/meta_judge/WORKFLOW.md` | ワークフロー概要（meta_judge 参照用） |
 | `.claude/agents/plan_review_agent.md` | 計画レビューサブエージェント |
 | `.claude/scripts/get_latest_version.sh` | バージョン番号ユーティリティ |
 | `scripts/claude_loop.py` | Python 自動化スクリプト |

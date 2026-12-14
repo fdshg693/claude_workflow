@@ -104,7 +104,7 @@ python scripts/claude_loop.py -w scripts/claude_loop_quick.yaml
 
 #### `/quick_plan`
 
-`.claude/SKILLS/quick_plan/SKILL.md`:
+`.claude/skills/quick_plan/SKILL.md`:
 
 - 最新バージョン情報・ISSUES の参照（split_plan と同様）
 - **マイナーバージョンのみ**（メジャーが必要と判断した場合はユーザーに報告してフルワークフローへの切り替えを推奨）
@@ -116,7 +116,7 @@ python scripts/claude_loop.py -w scripts/claude_loop_quick.yaml
 
 #### `/quick_impl`
 
-`.claude/SKILLS/quick_impl/SKILL.md`:
+`.claude/skills/quick_impl/SKILL.md`:
 
 - `ROUGH_PLAN.md` の変更方針に基づいて実装
 - typecheck 実施（最低 1 回）
@@ -126,7 +126,7 @@ python scripts/claude_loop.py -w scripts/claude_loop_quick.yaml
 
 #### `/quick_doc`
 
-`.claude/SKILLS/quick_doc/SKILL.md`:
+`.claude/skills/quick_doc/SKILL.md`:
 
 - `CHANGES.md` の作成（git diff ベースで記載漏れ検証）
 - `CLAUDE.md` の更新確認
@@ -155,11 +155,11 @@ SKILL ドキュメントや WORKFLOW.md に、どちらのワークフローを�
 
 | ファイル | 操作 | 内容 |
 |---|---|---|
-| `.claude/SKILLS/quick_plan/SKILL.md` | 新規作成 | 軽量版計画ステップ |
-| `.claude/SKILLS/quick_impl/SKILL.md` | 新規作成 | 軽量版実装ステップ |
-| `.claude/SKILLS/quick_doc/SKILL.md` | 新規作成 | 軽量版ドキュメントステップ |
+| `.claude/skills/quick_plan/SKILL.md` | 新規作成 | 軽量版計画ステップ |
+| `.claude/skills/quick_impl/SKILL.md` | 新規作成 | 軽量版実装ステップ |
+| `.claude/skills/quick_doc/SKILL.md` | 新規作成 | 軽量版ドキュメントステップ |
 | `scripts/claude_loop_quick.yaml` | 新規作成 | 軽量ワークフロー定義 |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | 変更 | ワークフロー種別の説明を追記 |
+| `.claude/skills/meta_judge/WORKFLOW.md` | 変更 | ワークフロー種別の説明を追記 |
 
 ## やらないこと
 

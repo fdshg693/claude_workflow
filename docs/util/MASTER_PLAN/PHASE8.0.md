@@ -30,7 +30,7 @@ PHASE8.0 の主眼は 3 つある。第 1 に、`quick` / `full` / `question` / 
 - PHASE7.1 までで `question` / `scout` / `quick` / `full` の各 workflow と `--workflow auto` の基本分岐が安定していること
 - `scripts/claude_loop.py` が `ROUGH_PLAN.md` frontmatter の `workflow:` を読んで後続 YAML を切り替えられること
 - `continue: true` / `claude -r <session-id>` により、session 継続実行の基盤が既にあること
-- `.claude/SKILLS/use-tavily/` が存在し、Web 調査を project-specific なラッパー経由で行えること
+- `.claude/skills/use-tavily/` が存在し、Web 調査を project-specific なラッパー経由で行えること
 - `experiments/` ディレクトリが既にあり、実験スクリプトの配置先を新設せずに運用ルールだけを追加しやすいこと
 - `scripts/tests/` に CLI / workflow / notify / integration テスト基盤があり、新モジュール追加後も unittest で検証を広げられること
 
@@ -45,7 +45,7 @@ PHASE8.0 の主眼は 3 つある。第 1 に、`quick` / `full` / `question` / 
 - `--workflow auto` の自動選択肢は `quick | full` から `quick | full | research` へ拡張し、`/issue_plan` が `ROUGH_PLAN.md` frontmatter に `workflow: research` を書けるようにする
 - `workflow: research` の選定条件は、少なくとも「外部仕様や公式 docs の確認が主要成果に影響する」「実装方式を実験で絞り込む必要がある」「長時間コマンドを使った検証が前半で必要」「既存 repo 依存の外に軽い隔離環境を作って試したい」のいずれかを含む場合とする
 - `/split_plan` は従来どおり `REFACTOR.md` / `IMPLEMENT.md` を主成果物としつつ、未解決論点や仮説を `IMPLEMENT.md` の専用節へ残し、後続の `/research_context` と `/experiment_test` がそれを解決する流れにする
-- `/research_context`（仮称）は repo 内コード・既存 docs・過去 version docs を先に確認し、それで足りない場合に `.claude/SKILLS/use-tavily` を前提に外部調査を行う。成果は `RESEARCH.md`（仮称）に、問い・根拠・結論・未解決点の形で残す
+- `/research_context`（仮称）は repo 内コード・既存 docs・過去 version docs を先に確認し、それで足りない場合に `.claude/skills/use-tavily` を前提に外部調査を行う。成果は `RESEARCH.md`（仮称）に、問い・根拠・結論・未解決点の形で残す
 - `/experiment_test`（仮称）は再現スクリプト、性能確認、CLI 試行、インフラ dry-run などの「実装前に確かめるべきこと」を `experiments/` 配下で実行し、成果を `EXPERIMENT.md`（仮称）へ残す
 - `experiments/` の利用ルールは明文化する。既存依存で足りる場合はそのまま使い、新しい依存が必要な場合でも `.venv` や一時 `package.json` は `experiments/` 配下で極力閉じる。後続のために実験スクリプトを残す場合は、ファイル先頭コメントに「何を確かめるためのスクリプトか」「いつ削除してよいか」を必ず書く
 - `/imple_plan` は `IMPLEMENT.md` に加えて `RESEARCH.md` / `EXPERIMENT.md` を入力として読み、調査・実験結果を踏まえた実装へ進む。調査・実験の結果で計画が変わった場合は `MEMO.md` に乖離理由を残す
@@ -120,12 +120,12 @@ PHASE8.0 の主眼は 3 つある。第 1 に、`quick` / `full` / `question` / 
 | `scripts/tests/test_costs.py` | 新規作成予定 | usage 取得・単価適用・欠測時フォールバックの単体テスト |
 | `scripts/README.md` | 変更予定 | `research` workflow、`experiments/` 運用、deferred execution、cost log を説明 |
 | `scripts/USAGE.md` | 変更予定 | `workflow: quick | full | research`、結果ファイル仕様、cost sidecar 仕様を追記 |
-| `.claude/SKILLS/issue_plan/SKILL.md` | 変更予定 | `workflow: research` の選定条件と `ROUGH_PLAN.md` frontmatter 拡張 |
-| `.claude/SKILLS/split_plan/SKILL.md` | 変更予定 | 未解決論点の整理、後続 `/research_context` / `/experiment_test` への handoff 追加 |
-| `.claude/SKILLS/research_context/SKILL.md` | 新規作成予定 | `use-tavily` を前提にした実装前調査 step を定義 |
-| `.claude/SKILLS/experiment_test/SKILL.md` | 新規作成予定 | `experiments/` 配下での再現・検証・依存隔離ルールを定義 |
-| `.claude/SKILLS/imple_plan/SKILL.md` | 変更予定 | `RESEARCH.md` / `EXPERIMENT.md` と deferred 結果を読んで実装へ進む手順を追加 |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | 変更予定 | 実装 workflow を `quick` / `full` / `research` の 3 系統として再定義 |
+| `.claude/skills/issue_plan/SKILL.md` | 変更予定 | `workflow: research` の選定条件と `ROUGH_PLAN.md` frontmatter 拡張 |
+| `.claude/skills/split_plan/SKILL.md` | 変更予定 | 未解決論点の整理、後続 `/research_context` / `/experiment_test` への handoff 追加 |
+| `.claude/skills/research_context/SKILL.md` | 新規作成予定 | `use-tavily` を前提にした実装前調査 step を定義 |
+| `.claude/skills/experiment_test/SKILL.md` | 新規作成予定 | `experiments/` 配下での再現・検証・依存隔離ルールを定義 |
+| `.claude/skills/imple_plan/SKILL.md` | 変更予定 | `RESEARCH.md` / `EXPERIMENT.md` と deferred 結果を読んで実装へ進む手順を追加 |
+| `.claude/skills/meta_judge/WORKFLOW.md` | 変更予定 | 実装 workflow を `quick` / `full` / `research` の 3 系統として再定義 |
 | `.claude/rules/scripts.md` | 変更予定 | workflow YAML 同期対象の追加、deferred execution/cost log の stable rule 化 |
 | `experiments/README.md` | 新規作成予定 | 実験ファイルの残し方、依存隔離、削除条件コメントの規約を明文化 |
 

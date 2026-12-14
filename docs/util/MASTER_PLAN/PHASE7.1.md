@@ -121,11 +121,11 @@ PHASE7.1 の主眼は、workflow automation の入口を 3 種類に分けるこ
 | `scripts/claude_loop_lib/notify.py` | 変更予定 | 永続通知と run サマリの扱いを改善 |
 | `scripts/README.md` | 変更予定 | scout/question workflow、`PLAN_HANDOFF.md`、通知仕様を説明 |
 | `scripts/USAGE.md` | 変更予定 | 新 workflow の起動方法と queue の違いを追記 |
-| `.claude/SKILLS/issue_scout/SKILL.md` | 新規作成予定 | 潜在課題の探索と ISSUE 起票手順を定義 |
-| `.claude/SKILLS/question_research/SKILL.md` | 新規作成予定 | 調査専用 workflow の報告書作成手順を定義 |
-| `.claude/SKILLS/issue_plan/SKILL.md` | 変更予定 | `PLAN_HANDOFF.md` 生成と `QUESTIONS/` 非対象を明記 |
-| `.claude/SKILLS/split_plan/SKILL.md` | 変更予定 | `ROUGH_PLAN.md` と `PLAN_HANDOFF.md` の読み分けを追加 |
-| `.claude/SKILLS/quick_impl/SKILL.md` | 変更予定 | quick 実装時の `PLAN_HANDOFF.md` 参照ルールを追加 |
+| `.claude/skills/issue_scout/SKILL.md` | 新規作成予定 | 潜在課題の探索と ISSUE 起票手順を定義 |
+| `.claude/skills/question_research/SKILL.md` | 新規作成予定 | 調査専用 workflow の報告書作成手順を定義 |
+| `.claude/skills/issue_plan/SKILL.md` | 変更予定 | `PLAN_HANDOFF.md` 生成と `QUESTIONS/` 非対象を明記 |
+| `.claude/skills/split_plan/SKILL.md` | 変更予定 | `ROUGH_PLAN.md` と `PLAN_HANDOFF.md` の読み分けを追加 |
+| `.claude/skills/quick_impl/SKILL.md` | 変更予定 | quick 実装時の `PLAN_HANDOFF.md` 参照ルールを追加 |
 | `QUESTIONS/README.md` | 新規作成予定 | Question の frontmatter・ライフサイクル・報告書配置を定義 |
 | `ISSUES/README.md` | 変更予定 | `issue_scout` が起票する `raw / ai` / `ready / ai` の扱いを追記 |
 | `.claude/plans/VERSION_FLOW.md` | 変更予定 | version 配下に `PLAN_HANDOFF.md` を追加する flow を反映 |

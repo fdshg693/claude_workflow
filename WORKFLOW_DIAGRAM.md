@@ -24,7 +24,7 @@ flowchart LR
     end
 
     subgraph CC[Claude Code CLI]
-        Skills[.claude/SKILLS/<br/>各ステップ = 1 SKILL]:::skill
+        Skills[.claude/skills/<br/>各ステップ = 1 SKILL]:::skill
         Agents[.claude/agents/<br/>plan_review_agent]:::skill
     end
 

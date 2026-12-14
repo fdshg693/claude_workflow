@@ -146,7 +146,7 @@ $ claude -p /imple_plan --model opus --effort high ...
   - 起動方法・主要オプション・YAML フォーマットの説明
   - `defaults` / `model` / `effort` / `continue` の意味と例
   - デフォルト値変更時の影響範囲（コスト・所要時間）
-- `.claude/SKILLS/meta_judge/WORKFLOW.md` に「ステップごとのモデル/エフォート指定が可能」であることを追記
+- `.claude/skills/meta_judge/WORKFLOW.md` に「ステップごとのモデル/エフォート指定が可能」であることを追記
 
 ## ファイル変更一覧
 
@@ -156,7 +156,7 @@ $ claude -p /imple_plan --model opus --effort high ...
 | `scripts/claude_loop.yaml` | 変更 | `defaults` 追加・各ステップに `model`/`effort`/`continue` を設定 |
 | `scripts/claude_loop_quick.yaml` | 変更 | 同上（quick 版） |
 | `scripts/README.md` | 新規作成 | YAML フォーマット・CLI オプション説明 |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | 変更 | モデル/エフォート指定機能の追記 |
+| `.claude/skills/meta_judge/WORKFLOW.md` | 変更 | モデル/エフォート指定機能の追記 |
 | `docs/util/ver4.0/` | 新規作成 | ROUGH_PLAN / IMPLEMENT / CURRENT / MEMO |
 
 ## リスク・不確実性

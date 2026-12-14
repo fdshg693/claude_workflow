@@ -95,7 +95,7 @@ mkdir -p ISSUES/myapp/{high,medium,low}
 mkdir -p QUESTIONS/myapp/{high,medium,low}    # question workflow を使うなら
 ```
 
-カテゴリ名は SKILL 内で `$(cat .claude/CURRENT_CATEGORY)` として全 SKILL が参照しているため、**この 1 行を書き換えるだけで全 SKILL のパス解決が新カテゴリに切り替わります**（README の「Claude Code テクニック」節と [.claude/SKILLS/meta_judge/WORKFLOW.md](.claude/SKILLS/meta_judge/WORKFLOW.md) §0 を参照）。
+カテゴリ名は SKILL 内で `$(cat .claude/CURRENT_CATEGORY)` として全 SKILL が参照しているため、**この 1 行を書き換えるだけで全 SKILL のパス解決が新カテゴリに切り替わります**（README の「Claude Code テクニック」節と [.claude/skills/meta_judge/WORKFLOW.md](.claude/skills/meta_judge/WORKFLOW.md) §0 を参照）。
 
 ### B-3. MASTER_PLAN を作る
 
@@ -183,8 +183,8 @@ python scripts/issue_worklist.py
 
 ## 次に読むもの
 
-- [.claude/SKILLS/meta_judge/WORKFLOW.md](.claude/SKILLS/meta_judge/WORKFLOW.md) — 3 系統 workflow の選び方と SKILL ランタイム情報共有の設計
+- [.claude/skills/meta_judge/WORKFLOW.md](.claude/skills/meta_judge/WORKFLOW.md) — 3 系統 workflow の選び方と SKILL ランタイム情報共有の設計
 - [scripts/USAGE.md](scripts/USAGE.md) — YAML 仕様、継承ルール、ログフォーマット、deferred queue、cost 計測の全部
 - [ISSUES/README.md](ISSUES/README.md) — ISSUE のライフサイクル
 - [docs/util/MASTER_PLAN.md](docs/util/MASTER_PLAN.md) — MASTER_PLAN を書くときの参考実例
-- [.claude/SKILLS/](.claude/SKILLS/) 各 `SKILL.md` — 各ステップが実際に何をするか
+- [.claude/skills/](.claude/skills/) 各 `SKILL.md` — 各ステップが実際に何をするか

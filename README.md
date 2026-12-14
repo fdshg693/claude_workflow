@@ -12,7 +12,7 @@ Claude Code CLI を Python ランナー（`scripts/claude_loop.py`）で順次�
 
 - **目的**: SKILL（プロンプト）を YAML で並べた手順書を、`claude -p` の連続呼び出しで実行する。Claude Code を「対話する道具」ではなく「ジョブを回す道具」として扱う基盤。
 - **コア**: [scripts/claude_loop.py](scripts/claude_loop.py) — YAML を読み、`claude -p /skill_name` を順番に走らせる。ログ、自動コミット、コスト計測、完了通知、フィードバック注入、deferred command queue を内蔵。
-- **3 系統のメイン workflow** が `.claude/SKILLS/meta_judge/WORKFLOW.md` に定義されている:
+- **3 系統のメイン workflow** が `.claude/skills/meta_judge/WORKFLOW.md` に定義されている:
   - `full`（6 step）— `issue_plan → split_plan → imple_plan → wrap_up → write_current → retrospective`
   - `quick`（3 step）— `issue_plan → quick_impl → quick_doc`
   - `research`（8 step）— `full` の前半に `research_context` / `experiment_test` を挟む調査・実験つき
@@ -27,7 +27,7 @@ Claude Code CLI を Python ランナー（`scripts/claude_loop.py`）で順次�
 | [WORKFLOW_DIAGRAM.md](WORKFLOW_DIAGRAM.md) | 全体像 / 自動分岐 / step 列 / 状態機械などを Mermaid 図 7 枚で可視化 |
 | [scripts/](scripts/) | Python ランナー本体。[scripts/README.md](scripts/README.md) と [scripts/USAGE.md](scripts/USAGE.md) が一次資料 |
 | [scripts/claude_loop.yaml](scripts/claude_loop.yaml) ほか | full / quick / research / issue_plan / scout / question の 6 本の workflow 定義 |
-| [.claude/SKILLS/](.claude/SKILLS/) | 各ステップで `/skill_name` として呼ばれる SKILL 群。1 SKILL = 1 ディレクトリ + `SKILL.md` |
+| [.claude/skills/](.claude/skills/) | 各ステップで `/skill_name` として呼ばれる SKILL 群。1 SKILL = 1 ディレクトリ + `SKILL.md` |
 | [.claude/agents/](.claude/agents/) | Subagent 定義（現状 `plan_review_agent`）。`split_plan` SKILL から呼ばれる |
 | [.claude/rules/](.claude/rules/) | SKILL から参照される普遍規約（Python・scripts 編集ルール・`.claude` 編集制約） |
 | [.claude/CURRENT_CATEGORY](.claude/CURRENT_CATEGORY) | 現在処理対象のカテゴリ（`app` / `infra` / `cicd` / `util`）。ISSUES と docs のパス解決に使う |
@@ -42,7 +42,7 @@ Claude Code CLI を Python ランナー（`scripts/claude_loop.py`）で順次�
 
 ## 有効活用している Claude Code のテクニック
 
-- **SKILL 冒頭の `` !`command` `` 展開でランタイム情報を注入** — SKILL.md の本文に `` !`cat .claude/CURRENT_CATEGORY` `` のように書くと、Claude Code が SKILL ロード時に **コマンドを実行してその標準出力を本文に埋め込む**。これにより SKILL は静的な手順書のまま、起動時の状態（カテゴリ・最新バージョン・今日の日付・現在の ISSUE 一覧）を毎回 fresh に読み込める。実例は [.claude/SKILLS/question_research/SKILL.md:8-13](.claude/SKILLS/question_research/SKILL.md#L8-L13):
+- **SKILL 冒頭の `` !`command` `` 展開でランタイム情報を注入** — SKILL.md の本文に `` !`cat .claude/CURRENT_CATEGORY` `` のように書くと、Claude Code が SKILL ロード時に **コマンドを実行してその標準出力を本文に埋め込む**。これにより SKILL は静的な手順書のまま、起動時の状態（カテゴリ・最新バージョン・今日の日付・現在の ISSUE 一覧）を毎回 fresh に読み込める。実例は [.claude/skills/question_research/SKILL.md:8-13](.claude/skills/question_research/SKILL.md#L8-L13):
   ```
   - カテゴリ: !`cat .claude/CURRENT_CATEGORY 2>/dev/null || echo app`
   - 最新バージョン番号: !`bash .claude/scripts/get_latest_version.sh`

@@ -12,7 +12,7 @@
 
 §5 詳細（ver9.0 完了時点）:
 - `scripts/README.md` への `issue_worklist.py` 説明追記 → ✅ ver7.0
-- `.claude/SKILLS/retrospective/SKILL.md` への手順追記 → ✅ ver7.0
+- `.claude/skills/retrospective/SKILL.md` への手順追記 → ✅ ver7.0
 - `/issue_plan` SKILL 新設 → ✅ ver8.0
 - `/split_plan` 責務縮小 → ✅ ver8.0
 - `meta_judge/WORKFLOW.md` の `/issue_plan` 先頭追加・`/quick_plan` 削除反映 → ✅ ver8.0
@@ -222,15 +222,15 @@ issue_plan
   - `--workflow auto | full | quick | <path>` の説明を追記
   - `--auto` フラグとの違いを明記
   - `issue_worklist.py` の使い方を追記
-- `.claude/SKILLS/meta_judge/WORKFLOW.md`
+- `.claude/skills/meta_judge/WORKFLOW.md`
   - 新しい共通入口 `/issue_plan` と `auto` 選択フローを追記
-- `.claude/SKILLS/issue_plan/SKILL.md`
+- `.claude/skills/issue_plan/SKILL.md`
   - 新規作成
-- `.claude/SKILLS/split_plan/SKILL.md`
+- `.claude/skills/split_plan/SKILL.md`
   - 後半ステップ用に責務を縮小
-- `.claude/SKILLS/quick_plan/SKILL.md`
+- `.claude/skills/quick_plan/SKILL.md`
   - deprecated 案内 or `/issue_plan` ラッパーに変更
-- `.claude/SKILLS/retrospective/SKILL.md`
+- `.claude/skills/retrospective/SKILL.md`
   - `issue_worklist.py` 利用手順を追記
 - `tests/test_claude_loop.py`
   - `--workflow auto` の解決、`auto` 分岐、予約値とパスの両立を追加テスト
@@ -245,11 +245,11 @@ issue_plan
 | `scripts/claude_loop_quick.yaml` | 変更 | 先頭ステップを `/issue_plan` に差し替え |
 | `scripts/claude_loop_issue_plan.yaml` | 新規作成 | `issue_plan` 単独実行用ワークフロー |
 | `scripts/README.md` | 変更 | 新 CLI 仕様と `issue_worklist.py` の説明 |
-| `.claude/SKILLS/issue_plan/SKILL.md` | 新規作成 | ISSUE 選定 + `ROUGH_PLAN.md` 作成 + workflow 選択 |
-| `.claude/SKILLS/split_plan/SKILL.md` | 変更 | 後半ステップ（review あり）のみに責務を限定 |
-| `.claude/SKILLS/quick_plan/SKILL.md` | 変更 | 後方互換ラッパー or deprecated 案内 |
-| `.claude/SKILLS/retrospective/SKILL.md` | 変更 | `issue_worklist.py` を使った ISSUE 状況確認 |
-| `.claude/SKILLS/meta_judge/WORKFLOW.md` | 変更 | 新ワークフロー全体図へ更新 |
+| `.claude/skills/issue_plan/SKILL.md` | 新規作成 | ISSUE 選定 + `ROUGH_PLAN.md` 作成 + workflow 選択 |
+| `.claude/skills/split_plan/SKILL.md` | 変更 | 後半ステップ（review あり）のみに責務を限定 |
+| `.claude/skills/quick_plan/SKILL.md` | 変更 | 後方互換ラッパー or deprecated 案内 |
+| `.claude/skills/retrospective/SKILL.md` | 変更 | `issue_worklist.py` を使った ISSUE 状況確認 |
+| `.claude/skills/meta_judge/WORKFLOW.md` | 変更 | 新ワークフロー全体図へ更新 |
 | `tests/test_claude_loop.py` | 変更 | `auto` 分岐と `--workflow` 予約値のテスト追加 |
 | `docs/util/ver6.0/` | 新規作成 | `ROUGH_PLAN.md` / `IMPLEMENT.md` / `CURRENT.md` / `MEMO.md` |
 
